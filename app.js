@@ -58,17 +58,52 @@ function triggerLegendHTML(items) {
       `<span class="trigger-legend-item"><span class="trigger-swatch tg-${fam}" aria-hidden="true"></span>${esc(label)}</span>`
     ).join('') + `</div>`;
 }
-/* Leyenda discreta bajo un algoritmo concreto: solo los
-   colores que aparecen en él, con su nombre al lado del
-   color, nunca dentro de la notación. */
+/* Leyenda fija abajo a la derecha (v22): no se va al hacer
+   scroll y solo aparece donde hay algoritmos que leer
+   (nivel, entrenador, ficha y solución del solucionador).
+   En inicio, página de cubo, cronómetro, ajustes y Notación
+   (que ya lleva la leyenda completa en su sección) no se
+   muestra. Sustituye a las leyendas sueltas de antes. */
+function legendForCube(cube) {
+  return TRIGGER_LEGEND.filter(([fam]) =>
+    cube === 'sq1' ? fam === 'm2'
+    : cube === 'skewb' ? (fam === 'sledge' || fam === 'hedge')
+    : fam !== 'm2');
+}
+function setFixedLegend(items) {
+  const box = document.getElementById('triggerLegendFixed');
+  if (!box) return;
+  if (!items || !items.length) {
+    box.classList.remove('show');
+    box.setAttribute('aria-hidden', 'true');
+    return;
+  }
+  box.innerHTML = `<div class="trigger-legend-fixed-title">Disparadores</div>` +
+    items.map(([fam, label]) =>
+      `<span class="trigger-legend-item"><span class="trigger-swatch tg-${fam}" aria-hidden="true"></span>${esc(label)}</span>`
+    ).join('');
+  box.classList.add('show');
+  box.removeAttribute('aria-hidden');
+}
+function updateFixedLegendForPage() {
+  const level = typeof levelById === 'function' ? levelById(currentPage) : null;
+  if (level) setFixedLegend(legendForCube(level.cube));
+  else if (currentPage === 'entrenador') setFixedLegend(legendForCube(trainer.cube));
+  else setFixedLegend(null);
+}
+/* Al mostrar un algoritmo concreto (ficha, entrenador al
+   puntuar, solución), la leyenda fija se queda solo con los
+   colores que aparecen en él; si no hay ninguno, se oculta.
+   Ya no se pinta ninguna leyenda suelta bajo el algoritmo. */
 function algTriggerNamesHTML(alg, puzzle) {
-  if (!alg) return '';
+  if (!alg) { setFixedLegend(null); return ''; }
   const seen = new Map();
   CubeTriggers.groupAlg(alg, puzzle).groups.forEach(gr => {
     const fam = triggerFamily(gr.name);
     if (!seen.has(fam)) seen.set(fam, gr.name);
   });
-  return triggerLegendHTML([...seen.entries()]);
+  setFixedLegend([...seen.entries()]);
+  return '';
 }
 function algHTML(alg, puzzle) {
   const g = CubeTriggers.groupAlg(alg, puzzle);
@@ -2071,6 +2106,7 @@ function go(page, instant) {
   else if (page === 'notacion') renderNotation(content);
   else if (page === 'ajustes') renderSettings(content);
   else renderLibrary(content, levelById(page));
+  updateFixedLegendForPage();
 }
 $('.brand').addEventListener('click', () => go('inicio'));
 $('#nav').addEventListener('click', e => {
@@ -2271,10 +2307,6 @@ function renderLibrary(root, level) {
     ${level.id === 'pll-reducido' ? `<details class="more card mb"><summary>Cómo funciona</summary><p> primero colocas las <strong>esquinas</strong>
       (T perm si hay faros, Y perm si están en diagonal; gira la capa de arriba hasta que las esquinas coincidan con sus centros)
       y después las <strong>aristas</strong> con Ua, Ub, H o Z. Los 6 son casos del PLL completo.</p></details>` : ''}
-    ${triggerLegendHTML(TRIGGER_LEGEND.filter(([fam]) =>
-      level.cube === 'sq1' ? fam === 'm2'
-      : level.cube === 'skewb' ? (fam === 'sledge' || fam === 'hedge')
-      : fam !== 'm2'))}
     <div class="toolbar">
       <div class="search"><input type="search" id="libSearch" placeholder="Buscar…  ( / )" value="${esc(libraryFilter.q)}"></div>
       <select id="libStatus">
@@ -2505,6 +2537,7 @@ function f2lLessonHTML() {
 /* ---------------- Ficha de un caso ---------------- */
 let modalPlayer = null;
 function closeModal() {
+  updateFixedLegendForPage();
   const back = $('#modalBack');
   if (modalPlayer) { modalPlayer.stop(); modalPlayer = null; }
   if (!back) { $('#modalRoot').innerHTML = ''; return; }
@@ -2966,9 +2999,12 @@ function drawSelection() {
           ${cases.map(c => {
             const st = caseStats(c.id);
             const stat = (st.ok || st.fail) ? `<small>${st.ok} bien · ${st.fail} mal</small>` : '';
-            return `<label class="sel-case">
-              <input type="checkbox" data-sel-case="${c.id}" ${isSelected(c.id) ? 'checked' : ''}>
-              <span>${esc(c.short || c.name)}${stat}</span>
+            const size = c.kind === 'ortega-pbl' ? 74 : c.puzzle === 'sq1' ? 96 : 86;
+            return `<label class="sel-case" title="${esc(c.name)}">
+              <input type="checkbox" data-sel-case="${c.id}" ${isSelected(c.id) ? 'checked' : ''}
+                aria-label="Practicar ${esc(c.name)}">
+              <span class="sel-case-diagram">${diagramSVG(c, size)}</span>
+              <span class="sel-case-name">${esc(c.short || c.name)}${stat}</span>
             </label>`;
           }).join('')}
         </div>
@@ -3006,6 +3042,7 @@ function drawSelection() {
 function drawTrainer() {
   const body = $('#trainerBody');
   if (!body) return;
+  setFixedLegend(legendForCube(trainer.cube));
   stopTrainerLoop();
   const pool = trainerPool();
   if (!trainer.current && pool.length) pickTrainerCase();
