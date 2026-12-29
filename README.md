@@ -1,4 +1,4 @@
-# Cubo de Rubik rápido v21 · minimalista — 3x3 CFOP, 2x2 Ortega, Square-1 y Skewb en tu PC y tu móvil
+# Cubo de Rubik rápido v22 · minimalista — 3x3 CFOP, 2x2 Ortega, Square-1 y Skewb en tu PC y tu móvil
 
 Web local para aprender a resolver el cubo más rápido. La primera pantalla son cuatro cubos grandes, 3×3, 2×2, Square-1 y Skewb: pulsa uno y entras en su página, con sus niveles y algoritmos. Arriba tienes siempre los cuatro cubos en miniatura para cambiar de cubo desde cualquier pantalla.
 
@@ -24,7 +24,7 @@ Web local para aprender a resolver el cubo más rápido. La primera pantalla son
 
 ## Cómo abrirla en Windows
 
-1. Descomprime el ZIP: todo queda dentro de la carpeta cubo-rubik-pc-v21. Ábrela.
+1. Descomprime el ZIP: todo queda dentro de la carpeta cubo-rubik-pc-v22. Ábrela.
 2. Haz doble clic en **`Abrir-Cubo-Rubik.bat`** — o directamente en `index.html`.
 3. Se abre en tu navegador habitual. No hay que instalar nada.
 
