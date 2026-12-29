@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cubo de Rubik rápido v21 · minimalista · 3x3, 2x2, Square-1 y Skewb</title>
+<link rel="stylesheet" href="styles.css?v=21">
+</head>
+<body>
+<!-- Móvil: cabecera compacta. En PC no se ve. -->
+<header id="mobileTop">
+  <button id="mobileBrand" type="button" aria-label="Ir a Inicio">
+    <span class="brand-cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    <span class="mobile-brand-text"><strong>Cubo de Rubik rápido</strong><small>v21 · minimalista</small></span>
+  </button>
+  <button id="menuBtn" type="button" aria-label="Abrir menú de secciones" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</header>
+<div id="layout">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-cube" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div>
+        <div class="brand-name">Cubo de Rubik rápido</div>
+        <div class="brand-sub">v21 · minimalista</div>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Secciones"></nav>
+    <div class="side-foot">
+      <div class="side-progress">
+        <div class="side-progress-head"><span>Progreso</span><strong id="sideProgressText">0%</strong></div>
+        <div class="bar"><div id="sideProgressBar"></div></div>
+        <div class="side-progress-cap" id="sideProgressCap"></div>
+      </div>
+      <button class="ghost-btn" id="themeBtn" type="button">Tema: automático</button>
+    </div>
+  </aside>
+  <main id="main">
+    <div id="cubeBar" aria-label="Cambiar de cubo"></div>
+    <div id="content"></div>
+  </main>
+</div>
+<!-- Móvil: cajón lateral (la misma barra de siempre) y barra
+     inferior de secciones. En PC no se ven. -->
+<div id="navScrim" aria-hidden="true"></div>
+<nav id="mobileNav" aria-label="Secciones principales">
+  <button type="button" data-mobile-page="inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button type="button" data-mobile-page="entrenador">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>Entrenador</span>
+  </button>
+  <button type="button" data-mobile-page="cronometro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.8 1.8M9.5 2.8h5"/></svg>
+    <span>Cronómetro</span>
+  </button>
+  <button type="button" data-mobile-page="solucionador">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg>
+    <span>Solucionador</span>
+  </button>
+  <button type="button" id="mobileMenuBtn" aria-label="Abrir menú de secciones" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <span>Menú</span>
+  </button>
+</nav>
+<div id="modalRoot"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="cube.js?v=21"></script>
+<script src="data.js?v=21"></script>
+<script src="sq1.js?v=21"></script>
+<script src="skewb.js?v=21"></script>
+<script src="solver-cube.js?v=21"></script>
+<script src="solver-sq1.js?v=21"></script>
+<script src="solver-skewb.js?v=21"></script>
+<script src="camera.js?v=21"></script>
+<script src="triggers.js?v=21"></script>
+<script src="app.js?v=21"></script>
+<script src="solver-ui.js?v=21"></script>
+</body>
+</html>
