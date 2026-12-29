@@ -63,6 +63,9 @@ function openSolverForCube(cube) {
 }
 
 function renderSolver(root) {
+  /* Sin solución en pantalla no hay notación que leer:
+     la leyenda fija vuelve al mostrarse la solución. */
+  if (typeof setFixedLegend === 'function') setFixedLegend(null);
   stopSolverCamera();
   const st = solverState;
   /* La barra lateral sigue al cubo del solucionador. */
@@ -1246,8 +1249,8 @@ function showSolution({ notation, meta, playerOpts, grip }) {
   /* Disparadores con el mismo marcado que tarjetas, ficha y
      entrenador: algHTML (app.js) marca cada grupo solo con su
      color (.trigger-group.tg-<familia>), sin el nombre dentro;
-     el nombre de cada color va aparte en la leyenda discreta
-     bajo la solución. Los chips del reproductor llevan solo el
+     el nombre de cada color va aparte en la leyenda fija
+     abajo a la derecha. Los chips del reproductor llevan solo el
      color. La secuencia no cambia: copiar y animar usan la
      notación plana. */
   result.innerHTML = `
